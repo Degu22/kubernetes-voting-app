@@ -341,14 +341,11 @@ Here is a practical operational guide for diagnosing potential deployment issues
 ├── voting-app-service.yml             # Voting Web App LoadBalancer Service manifest
 ├── worker-app-deployment.yml          # .NET Background Worker Deployment manifest
 └── docs/
-    ├── images/                        # High-resolution visual diagrams
-    │   ├── k8s_github_banner.jpg
-    │   ├── k8s_main_architecture.jpg
-    │   ├── k8s_service_discovery.jpg
-    │   └── k8s_deployment_hierarchy.jpg
-    ├── github_presentation.md          # Repository presentation guide & metadata
-    ├── linkedin_post.md               # LinkedIn release announcement
-    └── resume_bullets.md              # Targeted DevOps resume bullet points
+    └── images/                        # High-resolution visual diagrams
+        ├── k8s_github_banner.jpg
+        ├── k8s_main_architecture.jpg
+        ├── k8s_service_discovery.jpg
+        └── k8s_deployment_hierarchy.jpg
 ```
 
 ---
