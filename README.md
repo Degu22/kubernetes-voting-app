@@ -20,6 +20,10 @@ The application components—comprising a Python front-end voting web applicatio
 
 This project demonstrates core Kubernetes orchestration skills, including workload management via Deployments, intra-cluster service discovery using CoreDNS, internal and external networking via ClusterIP and LoadBalancer service primitives, environment variable injection, and decoupled microservice communication.
 
+### Project Scope
+
+This project focuses on deploying and orchestrating the pre-built Docker Example Voting Application on Kubernetes. The application containers were already provided as Docker images. My work focused on creating and configuring the Kubernetes Deployments, Services, networking, service discovery, replica management, and deployment troubleshooting.
+
 ---
 
 ## Architecture
@@ -72,7 +76,7 @@ The workloads in this cluster follow the standard Kubernetes object model hierar
 
 $$\text{Deployment} \longrightarrow \text{ReplicaSet} \longrightarrow \text{Pods} \longrightarrow \text{Containers}$$
 
-- **Deployments**: Define the desired state for each workload (e.g., image version, container ports, replica count). The `voting-app-deployment` is configured with `replicas: 2` for high availability, while background services maintain `replicas: 1`.
+- **Deployments**: Define the desired state for each workload (e.g., image version, container ports, replica count). The `voting-app-deployment` is configured with `replicas: 2` for replica-based scaling of the stateless Voting App, while background services maintain `replicas: 1`.
 - **ReplicaSets**: Automatically managed by Deployments to maintain the specified number of active Pod instances and facilitate declarative rolling updates.
 - **Pods**: Co-located containers sharing network namespaces and Pod IP addresses within the cluster overlay network.
 - **Services**: Abstract stable network IP addresses and DNS records in front of dynamic, ephemeral Pods, enabling seamless intra-cluster and extra-cluster communication.
@@ -175,6 +179,8 @@ env:
 - `POSTGRES_USER=postgres`: Specifies the superuser database account name created upon initialization.
 - `POSTGRES_PASSWORD=postgres`: Sets the default password for the `postgres` user account.
 
+> **Note**: The PostgreSQL configuration uses simplified credentials for local learning/testing purposes and is not intended for production.
+
 ---
 
 ## Kubernetes Manifests Breakdown
@@ -197,7 +203,7 @@ env:
 
 ### 5. [`voting-app-deployment.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/voting-app-deployment.yml)
 - **Resource**: `Deployment` (`apiVersion: apps/v1`)
-- **Purpose**: Deploys `2` replicas of the Python voting web app (`dockersamples/examplevotingapp_vote`) listening on `containerPort: 80` to provide high-availability web front-ends.
+- **Purpose**: Deploys `2` replicas of the Python voting web app (`dockersamples/examplevotingapp_vote`) listening on `containerPort: 80` to run 2 replicas of the stateless Voting App for replica-based scaling.
 
 ### 6. [`voting-app-service.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/voting-app-service.yml)
 - **Resource**: `Service` (`apiVersion: v1`)
@@ -214,6 +220,15 @@ env:
 ### 9. [`result-app-service.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/result-app-service.yml)
 - **Resource**: `Service` (`apiVersion: v1`)
 - **Purpose**: Exposes the Node.js results UI externally using a `LoadBalancer` service type on port `80`.
+
+---
+
+## Prerequisites
+
+Ensure the following tools and environment are available:
+- Kubernetes cluster
+- kubectl
+- Minikube (for local execution)
 
 ---
 
@@ -265,6 +280,24 @@ db               10.244.0.15:5432                  2m
 redis            10.244.0.14:6379                  2m
 result-service   10.244.0.18:80                    2m
 voting-service   10.244.0.16:80,10.244.0.17:80     2m
+```
+
+### 4. Access the Application
+Access the exposed LoadBalancer services using Minikube:
+
+```bash
+# Access Voting Application UI
+minikube service voting-service
+
+# Access Result Application UI
+minikube service result-service
+```
+
+### 5. Cleanup
+To delete all deployed resources from the cluster:
+
+```bash
+kubectl delete -f .
 ```
 
 ---
@@ -321,7 +354,7 @@ Here is a practical operational guide for diagnosing potential deployment issues
 - **Internal Service Discovery**: Utilizing Kubernetes internal CoreDNS for automatic name resolution (`redis`, `db`).
 - **Network Traffic Management**: Configuring `ClusterIP` for private intra-cluster communication and `LoadBalancer` for external ingress.
 - **Dynamic Pod Targetting**: Leveraging label metadata and service selectors to maintain stable networking over ephemeral Pod instances.
-- **High Availability Design**: Scaling stateless front-end workloads (`voting-app` to 2 replicas) to balance traffic load.
+- **Replica-Based Scaling**: Running 2 replicas of the stateless Voting App (`voting-app`) to scale front-end workloads and balance traffic load.
 
 ---
 
