@@ -2,7 +2,7 @@
 
 ![Kubernetes Microservices Banner](docs/images/k8s_github_banner.jpg)
 
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-v1.20+-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](https://kubernetes.io/)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](https://kubernetes.io/)
 [![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Python](https://img.shields.io/badge/Python-Voting_App-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-Result_App-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -185,39 +185,39 @@ env:
 
 ## Kubernetes Manifests Breakdown
 
-### 1. [`postgres-deployment.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/postgres-deployment.yml)
+### 1. [`postgres-deployment.yml`](postgres-deployment.yml)
 - **Resource**: `Deployment` (`apiVersion: apps/v1`)
 - **Purpose**: Manages the single replica PostgreSQL container running `postgres:9.4`. Exposes `containerPort: 5432` and passes environment variables required for initialization.
 
-### 2. [`postgres-service.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/postgres-service.yml)
+### 2. [`postgres-service.yml`](postgres-service.yml)
 - **Resource**: `Service` (`apiVersion: v1`)
 - **Purpose**: Exposes an internal `ClusterIP` endpoint under the DNS name `db` listening on port `5432`, binding to Pods labeled `name: postgres-pod`.
 
-### 3. [`redis-deployment.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/redis-deployment.yml)
+### 3. [`redis-deployment.yml`](redis-deployment.yml)
 - **Resource**: `Deployment` (`apiVersion: apps/v1`)
 - **Purpose**: Manages a single replica Redis container (`redis`) exposing `containerPort: 6379` for temporary vote queueing.
 
-### 4. [`redis-service.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/redis-service.yml)
+### 4. [`redis-service.yml`](redis-service.yml)
 - **Resource**: `Service` (`apiVersion: v1`)
 - **Purpose**: Creates an internal `ClusterIP` service named `redis` listening on port `6379`, forwarding traffic to Pods labeled `name: redis-pod`.
 
-### 5. [`voting-app-deployment.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/voting-app-deployment.yml)
+### 5. [`voting-app-deployment.yml`](voting-app-deployment.yml)
 - **Resource**: `Deployment` (`apiVersion: apps/v1`)
 - **Purpose**: Deploys `2` replicas of the Python voting web app (`dockersamples/examplevotingapp_vote`) listening on `containerPort: 80` to run 2 replicas of the stateless Voting App for replica-based scaling.
 
-### 6. [`voting-app-service.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/voting-app-service.yml)
+### 6. [`voting-app-service.yml`](voting-app-service.yml)
 - **Resource**: `Service` (`apiVersion: v1`)
 - **Purpose**: Exposes the Python voting front-end externally via a `LoadBalancer` service type on port `80`, distributing incoming user traffic across the 2 voting Pods.
 
-### 7. [`worker-app-deployment.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/worker-app-deployment.yml)
+### 7. [`worker-app-deployment.yml`](worker-app-deployment.yml)
 - **Resource**: `Deployment` (`apiVersion: apps/v1`)
 - **Purpose**: Runs a single replica .NET worker background process (`dockersamples/examplevotingapp_worker`). Does not expose ports or require a Service since it operates purely as a client consuming from `redis:6379` and writing to `db:5432`.
 
-### 8. [`result-app-deployment.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/result-app-deployment.yml)
+### 8. [`result-app-deployment.yml`](result-app-deployment.yml)
 - **Resource**: `Deployment` (`apiVersion: apps/v1`)
 - **Purpose**: Deploys `1` replica of the Node.js results web app (`dockersamples/examplevotingapp_result`) listening on `containerPort: 80`.
 
-### 9. [`result-app-service.yml`](file:///c:/Users/devip/Desktop/AntiGravityMiniProj/k8s-miniproject-voting-app-withDeployment/result-app-service.yml)
+### 9. [`result-app-service.yml`](result-app-service.yml)
 - **Resource**: `Service` (`apiVersion: v1`)
 - **Purpose**: Exposes the Node.js results UI externally using a `LoadBalancer` service type on port `80`.
 
